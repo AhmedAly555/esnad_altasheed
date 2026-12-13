@@ -9,7 +9,7 @@
     "areaServedAr": ["الرياض", "جدة", "الدمام", "الخبر", "مكة المكرمة"]
   },
   "web": {
-    "url": "https://esnad-demo.sa",
+    "url": "https://esnad-altasheed.com",
     "demo": true,
     "themeColor": "#013A1E",
     "locale": "ar_SA",

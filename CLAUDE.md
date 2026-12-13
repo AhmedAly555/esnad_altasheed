@@ -22,7 +22,7 @@ You are acting as a **senior front-end engineer with a strong design eye**, work
 8. Saudi context where relevant: Vision 2030, Saudi Building Code, regions and cities (Riyadh, Jeddah, Dammam...), +966 phone format. Do not claim a specific official contractor classification in demo copy; keep that as a flagged demo field.
 
 ## Engineering rules
-- Layout of the repo: `content/*.json` (all data and UI strings), `src/` (pages, partials, templates), `css/` (`tokens.css`, `base/`, `layout/`, `components/`, `pages/<page>/`), `js/` (`main.js`, `lib/`, `behaviors/`, `pages/`), `build/` (static build, `lib/` holds one module per step), `assets/`, `legacy/` (old project, reference only, delete before launch). `npm run build` bundles CSS into `dist/css/site.css` plus one file per page; `npm run format` runs Prettier.
+- Layout of the repo: `content/*.json` (all data and UI strings), `src/` (pages, partials, templates), `css/` (`tokens.css`, `base/`, `layout/`, `components/`, `pages/<page>/`), `js/` (`main.js`, `lib/`, `behaviors/`, `pages/`), `build/` (static build, `lib/` holds one module per step), `assets/`, `public/` (root files such as `_headers`, copied as is to `dist/`). `npm run build` bundles CSS into `dist/css/site.css` plus one file per page; `npm run format` runs Prettier.
 - Reduced motion lives in `css/tokens.css` only: the motion tokens collapse under `prefers-reduced-motion`, so components use tokens and never write their own overrides.
 - Keep it a static site. No framework. A small zero-dependency Node build script is allowed (and preferred) to assemble pages from partials + JSON content, outputting plain static files.
 - Single source for header, footer, head/meta: no copy-paste across pages (the old project's biggest flaw).

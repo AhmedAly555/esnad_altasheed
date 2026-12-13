@@ -9,5 +9,6 @@ export const DIST = path.join(OUTPUT_ROOT, "dist");
 // Every build is written here first; dist/ is only replaced once the build has succeeded
 export const STAGING = path.join(OUTPUT_ROOT, ".dist-staging");
 export const CONTENT = path.join(ROOT, "content");
+export const PUBLIC = path.join(ROOT, "public");
 export const CSS = path.join(ROOT, "css");
 export const JS = path.join(ROOT, "js");

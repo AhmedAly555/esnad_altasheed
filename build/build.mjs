@@ -1,16 +1,13 @@
 import { promises as fs } from "node:fs";
-import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DIST, ROOT, STAGING } from "./lib/paths.mjs";
+import { DIST, STAGING } from "./lib/paths.mjs";
 import { loadContent } from "./lib/content.mjs";
 import { buildPages } from "./lib/pages.mjs";
 import { bundleCss } from "./lib/css-bundle.mjs";
 import { validate } from "./lib/validate.mjs";
 import { bundleJs } from "./lib/js-bundle.mjs";
 import { removeTree } from "./lib/fs-utils.mjs";
-
-// CSS and JS are bundled, not copied, so they are not listed here
-const copyStatic = (outDir) => fs.cp(path.join(ROOT, "assets"), path.join(outDir, "assets"), { recursive: true });
+import { copyStatic } from "./lib/static-files.mjs";
 
 /** The previous dist/ stays untouched until the new one is complete and valid. */
 async function swapIntoDist() {

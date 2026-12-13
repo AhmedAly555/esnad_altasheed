@@ -1,6 +1,6 @@
 # Source files
 
-Originals that are **not** shipped: the build bundles `css/` and `js/` and copies `assets/`.
+Originals that are **not** shipped: the build bundles `css/` and `js/` and copies `assets/` and `public/`.
 
 | File                     | Shipped as  | Note                                                                           |
 | ------------------------ | ----------- | ------------------------------------------------------------------------------ |

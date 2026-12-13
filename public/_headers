@@ -1,0 +1,21 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+
+# Cloudflare joins Cache-Control values from every matching rule instead of replacing them,
+# so the rules below must not overlap, and /* carries none: HTML keeps the Pages default
+# "max-age=0, must-revalidate", i.e. it is revalidated on every request.
+
+# Files are not fingerprinted, so a longer lifetime would keep serving old images, CSS and JS after a deploy.
+/assets/*
+  Cache-Control: public, max-age=2592000
+
+/css/*
+  Cache-Control: public, max-age=86400
+
+/js/*
+  Cache-Control: public, max-age=86400

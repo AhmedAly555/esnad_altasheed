@@ -65,7 +65,6 @@ haven-life/
 ├── assets/                   # fonts/, logo/ (placeholder mark), brand/ (generated OG image + favicons), pic/ and id-1..id-13/ (legacy photos, each with a -800 small copy)
 ├── source/                   # originals that are not shipped (logo PNGs); see source/README.md
 ├── .htmlvalidate.json        # html-validate rules for check:html
-├── legacy/                   # old Heaven Life project, reference only, delete before launch
 └── dist/                     # build output (gitignored)
 ```
 
@@ -209,13 +208,13 @@ Token units after minify: esbuild rewrites `1600ms` to `1.6s` in production CSS;
 ## 12. Open items and debt
 
 - Replace every demo value and legacy image, then run `npm run check:demo` until it passes (currently reports 46 items, including the team, `form.endpoint` and the placeholder-logo `brand` flag).
-- Delete `legacy/` (40 files, nothing references it) and the 17 unreferenced photos in `assets/pic/`, once approved.
+- Delete the 17 unreferenced photos in `assets/pic/`, once approved.
 - Lighthouse mobile (Task 7, median of 3, noisy machine): Accessibility, Best Practices and SEO 100 on every page, CLS 0. Performance 88 to 98 on most pages; Home and Projects dipped below 95 in some runs, driven by Total Blocking Time (font-swap relayouts). Re-measure on CI or a quiet machine.
 - Extra font preloads made TBT worse (earlier first paint pulls font-swap layouts into the blocking window); only Noto Kufi 700 and Plex 400 are preloaded.
 - Set a real form endpoint in `site.config.json` (`form.endpoint`); the demo URL returns an error, which shows the failure panel.
 - Map block on the contact page is a neutral placeholder with a working "open in maps" link.
 - Projects page has no sector or city filter.
-- Delete `src/pages/styleguide/`, its partials, CSS, JS, `styleguide.json` and the `DEV_ONLY_PAGES` entry before launch, and delete `legacy/`.
+- Delete `src/pages/styleguide/`, its partials, CSS, JS, `styleguide.json` and the `DEV_ONLY_PAGES` entry before launch.
 - The demo client names on projects 4 and 11 carry a visible "(اسم تجريبي)" suffix; it disappears when real clients replace them.
 - `site.config.json` `web.url` is the demo domain: canonical URLs, sitemap, robots and JSON-LD all use it until it is replaced.
 - On `file://` the preloaded fonts log a CORS message in the console (the preload is CORS-mode); the fonts still load through the stylesheet and nothing is broken.
