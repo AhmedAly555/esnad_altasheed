@@ -1,0 +1,14 @@
+<section class="section legal">
+  <div class="container container--xl legal__grid">
+    <p class="legal__updated muted">{{source.updated.label}}: <time datetime="{{source.updated.iso}}">{{source.updated.date}}</time></p>
+    <div class="legal__body">
+      {{#each source.sections}}{{> legal-section}}
+      {{/each}}
+      <section class="legal__section">
+        <h2 class="legal__heading">{{source.contact.title}}</h2>
+        <p>{{source.contact.text}} <a class="ltr" href="mailto:{{site.contact.email}}">{{site.contact.email}}</a></p>
+      </section>
+    </div>
+    <a class="link-arrow" href="{{root}}{{source.related.href}}">{{source.related.label}}{{> arrow}}</a>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+data: not-found
+css: pages/not-found
+robots: noindex, follow
+root: /
+---
+{{> page-head eyebrow=not-found.hero.eyebrow title=not-found.hero.title lead=not-found.hero.lead tone="sand" layout="compact"}}
+
+<section class="section not-found">
+  <div class="container container--xl not-found__actions">
+    <a class="btn" href="{{root}}{{not-found.home.href}}">{{not-found.home.label}}</a>
+    <a class="btn btn--outline" href="{{root}}{{not-found.contact.href}}">{{not-found.contact.label}}</a>
+  </div>
+</section>

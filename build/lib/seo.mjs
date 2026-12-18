@@ -6,6 +6,8 @@ import { isStagingDeploy, stagingRobotsTxt } from "./staging-mode.mjs";
 // All values come from content/site.config.json, so the demo flags there also cover this output.
 const SCHEMA_CONTEXT = "https://schema.org";
 
+const SERVICE_COUNTRY = "Saudi Arabia";
+
 const isIndexable = ({ robots }) => !/noindex/i.test(robots);
 const assetUrl = (web, relativePath) => `${web.url}/${relativePath}`;
 const escapeXml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -13,8 +15,8 @@ const escapeXml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").re
 function postalAddress({ address }) {
   return {
     "@type": "PostalAddress",
-    streetAddress: address.lineAr,
-    addressLocality: address.localityAr,
+    streetAddress: address.lineEn,
+    addressLocality: address.localityEn,
     postalCode: address.postal,
     addressCountry: address.countryCode,
   };
@@ -22,13 +24,20 @@ function postalAddress({ address }) {
 
 /** One entity typed as both Organization and GeneralContractor, so it is a single node in the graph. */
 function organizationJsonLd(site) {
-  const { company, contact, social, web } = site;
+  const { address, company, contact, legal, social, web } = site;
   return {
     "@context": SCHEMA_CONTEXT,
     "@type": ["Organization", "GeneralContractor"],
     "@id": `${web.url}/#organization`,
     name: company.nameAr,
-    alternateName: [company.nameEn, company.nameLatin],
+    legalName: company.legalNameAr,
+    alternateName: company.nameEn,
+    foundingDate: String(company.foundingYear),
+    identifier: {
+      "@type": "PropertyValue",
+      name: "الرقم الوطني الموحد",
+      value: legal.unifiedNumber,
+    },
     slogan: company.taglineAr,
     description: company.descriptionAr,
     url: `${web.url}/`,
@@ -37,7 +46,11 @@ function organizationJsonLd(site) {
     telephone: contact.phone.href,
     email: contact.email,
     address: postalAddress(site),
-    areaServed: company.areaServedAr.map((name) => ({ "@type": "City", name })),
+    geo: { "@type": "GeoCoordinates", latitude: contact.geo.lat, longitude: contact.geo.lng },
+    areaServed: [
+      { "@type": "City", name: address.localityEn },
+      { "@type": "Country", name: SERVICE_COUNTRY },
+    ],
     sameAs: social.map((entry) => entry.url),
   };
 }

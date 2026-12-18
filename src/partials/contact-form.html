@@ -31,6 +31,7 @@
     <textarea class="textarea" id="cf-message" name="message" placeholder="{{contact.form.fields.message.placeholder}}" required aria-describedby="cf-message-error" data-error-required="{{contact.form.fields.message.error}}"></textarea>
     <span class="field__error" id="cf-message-error" hidden></span>
   </div>
+  <input type="hidden" name="_subject" value="{{contact.form.emailSubject}}">
   <div class="visually-hidden" aria-hidden="true">
     <label>{{contact.form.honeypotLabel}} <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
   </div>

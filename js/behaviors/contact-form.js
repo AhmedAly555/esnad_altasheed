@@ -3,6 +3,7 @@ import { fieldProblem } from "../lib/validation.js";
 
 const MESSAGE_ATTRIBUTE = { required: "errorRequired", invalid: "errorInvalid" };
 const TRAP_FIELD = "_gotcha";
+const HIDDEN_FIELD_TYPE = "hidden";
 
 function showProblem(field, problem) {
   const error = $(`#${field.id}-error`);
@@ -26,7 +27,9 @@ export function init() {
   const form = root && $("[data-contact-form]", root);
   if (!form) return;
 
-  const fields = $$("input, select, textarea", form).filter((field) => field.name !== TRAP_FIELD);
+  const fields = $$("input, select, textarea", form).filter(
+    (field) => field.name !== TRAP_FIELD && field.type !== HIDDEN_FIELD_TYPE,
+  );
   const submit = $("[data-submit]", form);
   const statuses = Object.fromEntries($$("[data-status]", root).map((panel) => [panel.dataset.status, panel]));
   const idleLabel = submit.textContent;

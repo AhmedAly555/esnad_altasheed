@@ -9,12 +9,24 @@ const keyFor = (file) => (file === "site.config.json" ? "site" : path.basename(f
 const ABOVE_THE_FOLD_CARDS = 3;
 
 const addressLine = ({ lineAr, cityAr }) => `${lineAr}، ${cityAr}`;
+const MAP_EMBED_ZOOM = 17;
+
+// Values computed at build time so a figure such as "years since founding" never needs a yearly edit
+const STAT_DERIVERS = {
+  yearsSinceFounding: ({ company }) => String(new Date().getFullYear() - company.foundingYear),
+};
 
 /** Values derived from content, so no URL-encoded Arabic or joining punctuation is ever typed into a template. */
 function derive({ site, contact }) {
   site.address.fullAr = addressLine(site.address);
   contact.whatsappUrl = `https://wa.me/${site.contact.whatsapp.href}?text=${encodeURIComponent(contact.whatsappMessage)}`;
-  contact.mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address.fullAr)}`;
+  site.stats.forEach((stat) => {
+    if (stat.derived) stat.value = STAT_DERIVERS[stat.derived](site);
+  });
+  // Coordinates only: a text search would open another business listed at the same building
+  const point = `${site.contact.geo.lat},${site.contact.geo.lng}`;
+  contact.mapsUrl = `https://www.google.com/maps/search/?api=1&query=${point}`;
+  contact.mapEmbedUrl = `https://www.google.com/maps?q=${point}&z=${MAP_EMBED_ZOOM}&output=embed`;
 }
 
 /** Every content/*.json becomes a template value named after its file (site.config.json becomes "site"). */

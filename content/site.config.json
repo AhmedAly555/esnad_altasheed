@@ -2,15 +2,16 @@
   "company": {
     "nameAr": "إسناد التشييد",
     "nameEn": "Esnad Al-Tasheed",
-    "nameLatin": "ESNAD ALTASHEED",
+    "nameLatin": "ESNAD AL-TASHEED",
+    "legalNameAr": "شركة إسناد التشييد للمقاولات العامة",
+    "legalForm": "شركة ذات مسؤولية محدودة",
+    "foundingYear": 2021,
     "taglineAr": "نبني .. ونسائد المستقبل",
-    "descriptionAr": "إسناد التشييد شركة سعودية للمقاولات العامة والبناء والتشطيب. جدول معلن، وتقرير أسبوعي مصوّر، وسعر لا يتغير دون موافقة المالك.",
-    "footerAr": "مقاولات عامة وبناء وتشطيب في الرياض وجدة والدمام والخبر ومكة المكرمة.",
-    "areaServedAr": ["الرياض", "جدة", "الدمام", "الخبر", "مكة المكرمة"]
+    "descriptionAr": "إسناد التشييد شركة مقاولات عامة في الرياض، تنفذ أعمال البناء والتشطيب في جميع مناطق المملكة. جدول معلن، وتقرير أسبوعي مصوّر، وسعر لا يتغير دون موافقة المالك.",
+    "footerAr": "مقاولات عامة وبناء وتشطيب في الرياض وجميع مناطق المملكة."
   },
   "web": {
     "url": "https://esnad-altasheed.com",
-    "demo": true,
     "themeColor": "#013A1E",
     "locale": "ar_SA",
     "ogImage": "assets/brand/og-image.png",
@@ -18,28 +19,35 @@
   },
   "contact": {
     "phone": {
-      "display": "+966 50 123 4567",
-      "href": "+966501234567"
+      "display": "+966 55 797 0662",
+      "href": "+966557970662"
     },
     "whatsapp": {
-      "display": "+966 50 123 4567",
-      "href": "966501234567"
+      "display": "+966 55 797 0662",
+      "href": "966557970662"
     },
-    "email": "info@esnad-demo.sa",
-    "demo": true
+    "email": "info@esnad-altasheed.com",
+    "geo": {
+      "lat": 24.7660964,
+      "lng": 46.8058643
+    }
   },
   "address": {
-    "lineAr": "طريق الملك فهد، حي العليا",
+    "lineAr": "3567 شارع الأمير بندر بن عبدالعزيز، حي النهضة",
+    "lineEn": "3567 Prince Bandar Ibn Abdulaziz, Al Nahdah Dist.",
     "cityAr": "الرياض، المملكة العربية السعودية",
-    "postal": "12214",
-    "demo": true,
     "localityAr": "الرياض",
-    "countryCode": "SA"
+    "localityEn": "Riyadh",
+    "postal": "13221",
+    "countryCode": "SA",
+    "national": {
+      "buildingNumber": "3567",
+      "additionalNumber": "8903",
+      "shortCode": "RFNC3567"
+    }
   },
   "legal": {
-    "cr": "1010000000",
-    "vat": "300000000000003",
-    "demo": true
+    "unifiedNumber": "7026637970"
   },
   "hours": {
     "ar": "الأحد – الخميس، 8:00 ص – 5:00 م",
@@ -47,22 +55,34 @@
   },
   "social": [
     {
-      "id": "linkedin",
-      "label": "لينكدإن",
-      "url": "https://www.linkedin.com/company/esnad-demo",
-      "demo": true
-    },
-    {
       "id": "instagram",
       "label": "إنستغرام",
-      "url": "https://www.instagram.com/esnad.demo",
-      "demo": true
+      "url": "https://www.instagram.com/esnadaltasheed"
+    },
+    {
+      "id": "threads",
+      "label": "ثريدز",
+      "url": "https://www.threads.com/@esnadaltasheed"
+    },
+    {
+      "id": "tiktok",
+      "label": "تيك توك",
+      "url": "https://www.tiktok.com/@esnadaltasheed"
     },
     {
       "id": "x",
       "label": "إكس",
-      "url": "https://x.com/esnad_demo",
-      "demo": true
+      "url": "https://x.com/esnadaltasheed"
+    },
+    {
+      "id": "snapchat",
+      "label": "سناب شات",
+      "url": "https://snapchat.com/t/3z8KA1a2"
+    },
+    {
+      "id": "linkedin",
+      "label": "لينكدإن",
+      "url": "https://www.linkedin.com/in/esnad-altasheed-1b1033457"
     }
   ],
   "stats": [
@@ -73,10 +93,9 @@
       "demo": true
     },
     {
-      "value": "3",
+      "derived": "yearsSinceFounding",
       "unit": "",
-      "label": "سنوات من العمل الميداني",
-      "demo": true
+      "label": "سنوات منذ تأسيس الشركة"
     },
     {
       "value": "42,000",

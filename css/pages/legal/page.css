@@ -1,0 +1,22 @@
+.legal__grid {
+  display: grid;
+  gap: var(--space-8);
+  justify-items: start;
+}
+
+.legal__body {
+  display: grid;
+  gap: var(--space-10);
+  max-inline-size: var(--measure);
+}
+
+.legal__section {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--line);
+}
+
+.legal__heading {
+  font-size: var(--text-xl);
+}

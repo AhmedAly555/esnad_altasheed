@@ -19,14 +19,19 @@
     "contact": "تواصل معنا",
     "socialLabel": "حسابات التواصل الاجتماعي",
     "rights": "جميع الحقوق محفوظة.",
-    "crLabel": "السجل التجاري",
-    "vatLabel": "الرقم الضريبي"
+    "unifiedNumberLabel": "الرقم الوطني الموحد",
+    "legalLabel": "الصفحات القانونية",
+    "legalLinks": [
+      { "label": "سياسة الخصوصية", "href": "privacy/" },
+      { "label": "الشروط والأحكام", "href": "terms/" }
+    ]
   },
   "contactLabels": {
     "phone": "الهاتف",
     "whatsapp": "واتساب",
     "email": "البريد",
     "address": "العنوان",
+    "shortAddress": "العنوان المختصر",
     "hours": "ساعات العمل"
   },
   "cta": {

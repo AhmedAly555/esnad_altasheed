@@ -30,8 +30,14 @@
       </div>
     </div>
     <div class="site-footer__legal">
-      <p>© <span class="ltr">{{year}}</span> {{site.company.nameAr}}. {{ui.footer.rights}}</p>
-      <p class="muted">{{ui.footer.crLabel}} <span class="ltr">{{site.legal.cr}}</span> · {{ui.footer.vatLabel}} <span class="ltr">{{site.legal.vat}}</span></p>
+      <p>© <span class="ltr">{{year}}</span> {{site.company.legalNameAr}}. {{ui.footer.rights}}</p>
+      <p class="muted">{{site.company.legalNameAr}} · {{ui.footer.unifiedNumberLabel}}: <span class="ltr">{{site.legal.unifiedNumber}}</span></p>
+      <nav aria-label="{{ui.footer.legalLabel}}">
+        <ul class="list-reset site-footer__list site-footer__list--inline">
+          {{#each ui.footer.legalLinks}}<li><a class="site-footer__link" href="{{root}}{{item.href}}">{{item.label}}</a></li>
+          {{/each}}
+        </ul>
+      </nav>
     </div>
   </div>
 </footer>

@@ -32,13 +32,15 @@ scripts: pages/contact
         <div class="facts__row"><dt class="facts__label">{{ui.contactLabels.whatsapp}}</dt><dd class="facts__value"><a class="ltr" href="{{contact.whatsappUrl}}" rel="noopener" target="_blank">{{site.contact.whatsapp.display}}</a></dd></div>
         <div class="facts__row"><dt class="facts__label">{{ui.contactLabels.email}}</dt><dd class="facts__value"><a class="ltr" href="mailto:{{site.contact.email}}">{{site.contact.email}}</a></dd></div>
         <div class="facts__row"><dt class="facts__label">{{ui.contactLabels.address}}</dt><dd class="facts__value"><address>{{site.address.fullAr}}</address></dd></div>
+        <div class="facts__row"><dt class="facts__label">{{ui.contactLabels.shortAddress}}</dt><dd class="facts__value"><span class="ltr">{{site.address.national.shortCode}}</span></dd></div>
         <div class="facts__row"><dt class="facts__label">{{ui.contactLabels.hours}}</dt><dd class="facts__value">{{site.hours.ar}}</dd></div>
       </dl>
       <a class="btn btn--outline" href="{{contact.whatsappUrl}}" rel="noopener" target="_blank">{{contact.whatsappCta}}</a>
       <div class="map on-dark">
         <h3 class="map__title">{{contact.map.title}}</h3>
         <address class="map__address">{{site.address.fullAr}}</address>
-        <a class="link-arrow map__link" href="{{contact.mapUrl}}" rel="noopener" target="_blank">{{contact.map.link}}{{> arrow}}</a>
+        <iframe class="map__frame" src="{{contact.mapEmbedUrl}}" title="{{contact.map.frameTitle}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="link-arrow map__link" href="{{contact.mapsUrl}}" rel="noopener" target="_blank">{{contact.map.link}}{{> arrow}}</a>
       </div>
     </aside>
   </div>

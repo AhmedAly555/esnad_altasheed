@@ -48,7 +48,8 @@ function pageMeta({ meta, content, outRel, entry }) {
 
 function pageContext({ meta, content, outRel, entry, dev }) {
   const depth = outRel.split("/").length - 1;
-  const root = depth === 0 ? "./" : "../".repeat(depth);
+  // A page served for any missing URL (404) cannot use relative paths, so it declares root: / in its front matter
+  const root = meta.root ?? (depth === 0 ? "./" : "../".repeat(depth));
 
   return {
     ...DEFAULTS,
